@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 CACHE = Path(os.environ.get('DATA_DIR', '/data')) / 'totals.json'
 LOCK = threading.Lock()
 STATIC = Path(__file__).parent / 'static' / 'index.html'
+VERSION = (Path(__file__).parent / 'VERSION').read_text().strip()
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -26,7 +27,7 @@ def read_cache():
 
 def count_cards(language):
     # No pagination parameters: TCGdex returns the full list.
-    req = Request(f'https://api.tcgdex.net/v2/{language}/cards', headers={'User-Agent': 'PokemonCardTotals/0.1.0', 'Accept': 'application/json'})
+    req = Request(f'https://api.tcgdex.net/v2/{language}/cards', headers={'User-Agent': f'PokemonCardTotals/{VERSION}', 'Accept': 'application/json'})
     with urlopen(req, timeout=45) as response:
         cards = json.load(response)
     if not isinstance(cards, list) or not cards:
@@ -72,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if urlsplit(self.path).path == '/':
-            self.send(200, STATIC.read_bytes(), 'text/html; charset=utf-8')
+            self.send(200, STATIC.read_text().replace('__APP_VERSION__', VERSION).encode(), 'text/html; charset=utf-8')
         elif self.path == '/api/totals':
             with LOCK:
                 data = read_cache()
