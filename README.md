@@ -63,6 +63,10 @@ Pokémon is a trademark of its respective owners. This project is unofficial. Ca
 
 ## v0.2.0: appearance and changes
 
-Open the small settings gear to choose Pikachu Gold, Gengar Purple, Charizard Ember, Blastoise Blue, or Poké Ball Classic. The Compact mode switch hides timestamps and secondary text. Preferences are saved in this browser when browser storage is available. Settings temporarily expand the tile; increase tile height to use them if necessary.
+Open the Settings tab to choose Pikachu Gold, Gengar Purple, Charizard Ember, Blastoise Blue, or Poké Ball Classic. The Compact mode switch hides timestamps and secondary text. Preferences are saved in this browser when browser storage is available. The Totals and Settings tabs switch views inside the widget. Increase the dashboard tile height if needed to show all settings.
 
 After each successful refresh, the change since that language's previous successful refresh appears below its total. First fetch establishes a baseline. Zero shows No change; negative changes are labelled database adjustments. These are net database count changes, not a list of newly released cards. Failed refreshes retain the baseline and hide the change until a successful retry.
+
+## Glass themes and Settings tab
+
+The Settings tab contains Appearance controls and the existing Compact mode switch. Five glass themes are available: Pikachu Gold, Gengar Purple, Charizard Ember, Blastoise Blue, and Poké Ball Classic. The first four blend accent colors; Poké Ball Classic uses a red upper surface, a dark divider, and a white glass lower surface. Theme and Compact mode choices persist in the browser. Switch back to Totals to see the counts. Use Left/Right arrows or Home/End to navigate tabs with the keyboard.
