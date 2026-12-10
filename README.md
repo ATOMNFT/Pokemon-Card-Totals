@@ -37,6 +37,10 @@ Toggle **Show newest set** in Settings (on by default). The preference saves in 
   </tr>
 </table>
 
+### Newest set badges
+
+<p align="center"><img src="Images/newsets.webp" alt="Gengar Purple widget showing newest set abbreviations beside the English and Japanese headings" width="540"></p>
+
 ### Settings
 
 <p align="center"><img src="Images/settings-v0.3.0.webp" alt="Settings tab with the theme dropdown and Compact mode switch" width="540"></p>
