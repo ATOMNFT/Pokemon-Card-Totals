@@ -1,32 +1,97 @@
-![Pokemon Card Totals](Images/PCT.png)
-
 # Pokémon Card Totals
 
-A glassy yellow Docker widget showing ENG and JAP Pokémon card totals from TCGdex, with manual refresh, update timestamps, and persistent saved totals. Suitable for a dashboard iframe or Homarr embed.
+A lightweight Docker widget displaying English and Japanese Pokémon card totals from [TCGdex](https://tcgdex.dev). Designed for Homarr and other dashboards, with glass themes, a Settings tab, and persistent saved totals.
 
-## Install the published image
+## Features
 
-Download `docker-compose.yml` into its own folder, then run:
+- ENG and JAP totals with a manual Refresh button.
+- Last successful update time for each language.
+- Count changes since the previous successful refresh.
+- Five glass themes: Pikachu Gold, Gengar Purple, Charizard Ember, Blastoise Blue, and Poké Ball Classic.
+- Dedicated Totals and Settings tabs.
+- Compact mode with a sliding on/off switch.
+- Theme and Compact mode preferences saved in your browser.
+- Transparent widget mode for dashboard embeds.
+- Saved totals retained across container restarts and failed refreshes.
+- Published Docker images for Linux amd64 and arm64.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center"><strong>Pikachu Gold</strong><br><img src="Images/pika.webp" alt="Pikachu Gold glass theme showing English and Japanese totals" width="500"></td>
+    <td width="50%" align="center"><strong>Gengar Purple</strong><br><img src="Images/gen.webp" alt="Gengar Purple gradient theme with count change indicators" width="500"></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><strong>Charizard Ember</strong><br><img src="Images/char.webp" alt="Charizard Ember orange and red glass theme" width="500"></td>
+    <td width="50%" align="center"><strong>Poké Ball Classic</strong><br><img src="Images/pokeball.webp" alt="Poké Ball Classic red and white glass theme with a dark divider" width="500"></td>
+  </tr>
+</table>
+
+### Settings
+
+<p align="center"><img src="Images/settings.webp" alt="Settings tab with the theme dropdown and Compact mode switch" width="540"></p>
+
+Screenshots show example totals at the time they were captured. Blastoise Blue is also available in the theme dropdown.
+
+## Install
+
+Save [docker-compose.yml](docker-compose.yml) into its own folder, open a terminal there, and run:
 
 ```bash
 docker-compose up -d
 ```
 
-Open http://localhost:8088 or http://YOUR-SERVER-IP:8088.
-For a dashboard iframe, use http://YOUR-SERVER-IP:8088/?widget=1. Start with a tile around 400 × 280 pixels. Use an HTTPS reverse proxy URL when embedding on an HTTPS dashboard.
+Open `http://localhost:8088`, or `http://YOUR-SERVER-IP:8088` from another device on your network.
 
-Images support Linux amd64 and arm64. Internet access to api.tcgdex.net is required; no API key is needed.
+The published image is `ghcr.io/atomnft/pokemon-card-totals:latest`. Internet access to `api.tcgdex.net` is required; no API key is needed. Change the host port `8088` in the Compose file if it is already in use.
+
+If your installation uses the newer Compose command, use `docker compose` in place of `docker-compose` throughout these instructions.
+
+## Add to Homarr or another dashboard
+
+Use this URL in an iframe/embed widget:
+
+```text
+http://YOUR-SERVER-IP:8088/?widget=1
+```
+
+Widget mode uses a transparent page background and hides the expandable source notes. Start with a tile around 400 × 340 pixels and adjust its height to fit your dashboard. Enable Compact mode for a smaller tile. An HTTPS dashboard may require an HTTPS widget URL through your reverse proxy.
+
+## Appearance
+
+Open **Settings** and choose a theme from the dropdown. All five themes use translucent glass surfaces; the color themes blend complementary accents, while Poké Ball Classic uses a red upper surface, dark divider, and white glass lower surface.
+
+The **Compact mode** switch hides timestamps and secondary text. Theme and Compact mode choices are saved in the current browser when browser storage is available. Return to **Totals** to view the counts. Keyboard users can switch tabs with Left/Right arrows or Home/End.
 
 ## Update
+
+From the same installation folder:
 
 ```bash
 docker-compose pull
 docker-compose up -d
 ```
 
-Hard-refresh your browser after updating. Totals persist in the `totals-data` volume. Keep the same folder/project name to preserve that volume. `docker-compose down -v` deletes saved totals.
+Hard-refresh your browser after updating. Saved totals remain in the `totals-data` Docker volume. Keep the same folder/project name to retain that volume. Running `docker-compose down -v` deletes saved totals.
 
-If switching from an earlier locally built version, replace the Compose file in the same installation folder with this one, then run the update commands above.
+If switching from an older locally built installation, replace its Compose file with the repository's published-image [docker-compose.yml](docker-compose.yml), then run the update commands above.
+
+## What is counted?
+
+The widget counts unique card IDs returned by the complete TCGdex English and Japanese card lists, including promos and secret rares when listed. These are database totals, not collection ownership counts or a guaranteed exhaustive count of every physical printing. Finish and edition variants are not counted separately, and language coverage varies.
+
+The first visit fetches totals. Refresh fetches both languages again. Each language keeps its own last successful update time; a failed refresh preserves its previous total.
+
+The change indicator compares each language with its previous successful refresh:
+
+- The first successful fetch establishes a baseline.
+- Positive changes display a plus count.
+- An unchanged count displays “No change since last refresh.”
+- Decreases are labelled database adjustments.
+- Failed refreshes hide the change until a successful retry.
+
+These indicators show net database count changes rather than a list of newly released cards.
 
 ## Build from source
 
@@ -36,37 +101,21 @@ cd Pokemon-Card-Totals
 docker-compose -f docker-compose.build.yml up -d --build
 ```
 
-## What is counted?
-
-Unique card IDs returned by the complete TCGdex English and Japanese card lists. Includes listed promos and secret rares. These are database totals, not your collection or a guaranteed exhaustive count of every physical printing. Finish and edition variants are not counted separately. Language coverage varies.
-
-The first visit fetches totals; Refresh fetches again. If a language fails to refresh, its previous count and update time remain visible with an error.
-
-## Publishing for maintainers
-
-The GitHub Actions workflow tests the app and builds/publishes `ghcr.io/atomnft/pokemon-card-totals` on pushes to main, version tags (`v*`), or manual dispatch. Main publishes `latest`; version tags publish matching image tags. Each build also gets a commit SHA tag.
-
-After the first successful run, open the package settings under your GitHub profile's Packages and change the package visibility to Public. A public repository alone does not make its container package public. Until this is done, anonymous pulls can fail.
-
-Update source files on main to publish a new latest image. Users then run the update commands above. No personal access token needs to be stored for this workflow; it uses GitHub's built-in GITHUB_TOKEN.
-
 ## Development
 
-Python 3.10+; no Python dependencies.
+Python 3.10 or newer; no Python dependencies are required.
 
 ```bash
 DATA_DIR=./data python app.py
 python -m unittest discover -s tests -v
 ```
 
-Pokémon is a trademark of its respective owners. This project is unofficial. Card data is supplied by TCGdex.
+## Publishing for maintainers
 
-## v0.2.0: appearance and changes
+GitHub Actions tests the app and publishes `ghcr.io/atomnft/pokemon-card-totals` on pushes to `main`, version tags matching `v*`, or manual dispatch. Main publishes `latest`; version tags publish matching image tags. Each build also receives a commit SHA tag.
 
-Open the Settings tab to choose Pikachu Gold, Gengar Purple, Charizard Ember, Blastoise Blue, or Poké Ball Classic. The Compact mode switch hides timestamps and secondary text. Preferences are saved in this browser when browser storage is available. The Totals and Settings tabs switch views inside the widget. Increase the dashboard tile height if needed to show all settings.
+The workflow uses GitHub's built-in `GITHUB_TOKEN`. The container package must be public to allow anonymous pulls. After publishing source changes, users can run the update commands above.
 
-After each successful refresh, the change since that language's previous successful refresh appears below its total. First fetch establishes a baseline. Zero shows No change; negative changes are labelled database adjustments. These are net database count changes, not a list of newly released cards. Failed refreshes retain the baseline and hide the change until a successful retry.
+## Credits
 
-## Glass themes and Settings tab
-
-The Settings tab contains Appearance controls and the existing Compact mode switch. Five glass themes are available: Pikachu Gold, Gengar Purple, Charizard Ember, Blastoise Blue, and Poké Ball Classic. The first four blend accent colors; Poké Ball Classic uses a red upper surface, a dark divider, and a white glass lower surface. Theme and Compact mode choices persist in the browser. Switch back to Totals to see the counts. Use Left/Right arrows or Home/End to navigate tabs with the keyboard.
+Card data is supplied by [TCGdex](https://tcgdex.dev). Pokémon is a trademark of its respective owners. This project is unofficial.
