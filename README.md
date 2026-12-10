@@ -1,10 +1,13 @@
-# Pokémon Card Totals
+# Pokémon Card Totals v0.3.0
 
 A lightweight Docker widget displaying English and Japanese Pokémon card totals from [TCGdex](https://tcgdex.dev). Designed for Homarr and other dashboards, with glass themes, a Settings tab, and persistent saved totals.
 
 ## Features
 
 - ENG and JAP totals with a manual Refresh button.
+- Optional browser auto-refresh: hourly, every 6 hours, or daily.
+- Live glass opacity and background blur controls.
+- Settings footer showing the running version from `VERSION`.
 - Last successful update time for each language.
 - Count changes since the previous successful refresh.
 - Five glass themes: Pikachu Gold, Gengar Purple, Charizard Ember, Blastoise Blue, and Poké Ball Classic.
@@ -63,6 +66,14 @@ Widget mode uses a transparent page background and hides the expandable source n
 Open **Settings** and choose a theme from the dropdown. All five themes use translucent glass surfaces; the color themes blend complementary accents, while Poké Ball Classic uses a red upper surface, dark divider, and white glass lower surface.
 
 The **Compact mode** switch hides timestamps and secondary text. Theme and Compact mode choices are saved in the current browser when browser storage is available. Return to **Totals** to view the counts. Keyboard users can switch tabs with Left/Right arrows or Home/End.
+
+## Auto-refresh and glass controls
+
+In Settings, choose Manual (default), Hourly, Every 6 hours, or Daily. Auto-refresh runs in the open widget browser tab, not as a server background job. Hidden pages pause the timer; returning to an overdue page triggers a refresh. Manual refresh resets the next interval, requests do not overlap within the page, and a failed attempt retries at the next interval. Each open browser has its own settings and schedule.
+
+Glass opacity ranges from 10% to 100% (default 60%), and background blur from 0 to 40px (default 22px). The sliders update the widget immediately and save alongside your existing theme and Compact mode preferences. Background blur depends on browser support and blurs content behind the widget in the same document; an iframe cannot blur the parent dashboard through its boundary.
+
+The centered Settings footer displays the running version. `VERSION` is the source for this display and the API user agent. The repository README and changelog also identify the release.
 
 ## Update
 
