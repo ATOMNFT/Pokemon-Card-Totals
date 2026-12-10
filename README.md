@@ -1,4 +1,4 @@
-# Pokémon Card Totals v0.3.0
+# Pokémon Card Totals v0.4.0
 
 A lightweight Docker widget displaying English and Japanese Pokémon card totals from [TCGdex](https://tcgdex.dev). Designed for Homarr and other dashboards, with glass themes, a Settings tab, and persistent saved totals.
 
@@ -17,6 +17,12 @@ A lightweight Docker widget displaying English and Japanese Pokémon card totals
 - Transparent widget mode for dashboard embeds.
 - Saved totals retained across container restarts and failed refreshes.
 - Published Docker images for Linux amd64 and arm64.
+
+## Newest set badges
+
+Each language card can show its newest released TCGdex set in the upper right. The official abbreviation is used when available; otherwise the TCGdex set ID is shown. Hover or keyboard-focus the badge to read the full set name, release date, and whether it is a fallback code. Future releases and TCG Pocket sets are excluded. All other listed set types, including decks and promos, are eligible. This reflects TCGdex coverage rather than a separate live release calendar.
+
+Toggle **Show newest set** in Settings (on by default). The preference saves in your browser and also applies in Compact mode. Badges refresh alongside totals; a set lookup failure leaves card totals working and preserves the prior badge with a dashed border and a saved-result tooltip. Press Refresh after upgrading to populate the new badges.
 
 ## Screenshots
 
