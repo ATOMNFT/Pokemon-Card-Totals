@@ -33,7 +33,7 @@ A lightweight Docker widget displaying English and Japanese Pokémon card totals
 
 ### Settings
 
-<p align="center"><img src="Images/settings.webp" alt="Settings tab with the theme dropdown and Compact mode switch" width="540"></p>
+<p align="center"><img src="Images/settings-v0.3.0.webp" alt="Settings tab with the theme dropdown and Compact mode switch" width="540"></p>
 
 Screenshots show example totals at the time they were captured. Blastoise Blue is also available in the theme dropdown.
 
